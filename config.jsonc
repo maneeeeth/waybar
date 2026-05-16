@@ -1,0 +1,158 @@
+{
+  "layer": "top",
+  "position": "top",
+  "width": 1300,
+  "height": 34,
+  "margin-left": 50,
+  "margin-right": 50,
+  "margin-top": 5,
+
+  "modules-left": ["custom/arch", "custom/sep", "hyprland/workspaces"],
+
+  "modules-center": [
+    "tray",
+    "custom/sep",
+    "clock",
+    "custom/sep",
+    "idle_inhibitor",
+  ],
+
+  "modules-right": [
+    "custom/battery",
+    "custom/sep",
+    "cpu",
+    "custom/sep",
+    "pulseaudio",
+    "custom/sep",
+    "memory",
+    "custom/sep",
+    "network",
+  ],
+
+  "cpu": {
+    "interval": 1,
+    "rotate": 0,
+    "format": " {usage:3}%",
+    "format-alt": " {usage:3}%",
+    "on-click-right": "kitty --class btop -e btop",
+  },
+
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
+      "7": "七",
+      "8": "八",
+      "9": "九",
+      "10": "十",
+    },
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+    },
+  },
+
+  "clock": {
+    "format": "{:%H:%M:%S}",
+    "tooltip-format": "{:%A, %d %B %Y | %H:%M}",
+    "interval": 1,
+  },
+
+  "battery": {
+    "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 20,
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "{icon} {capacity}%",
+    "format-plugged": "{icon} {capacity}%",
+    "format-icons": ["", "", "", "", "", "", "", "", "", ""],
+    "interval": 2,
+  },
+
+  "custom/battery": {
+    "exec": "~/.config/waybar/scripts/battery.sh",
+    "return-type": "json",
+    "interval": 1,
+    "tooltip": false,
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪",
+    },
+    "tooltip": false,
+  },
+
+  "pulseaudio": {
+    "format": "󰕾 {volume:3}%",
+    "format-muted": "󰖁   0%",
+
+    "format-bluetooth": "󰋋 {volume:3}%",
+    "format-bluetooth-muted": "󰋋   0%",
+
+    "on-click-middle": "pamixer -t",
+    "on-scroll-up": "pamixer -i 1",
+    "on-scroll-down": "pamixer -d 1",
+    "on-click": "kitty --class bluetui -e bluetui",
+    "on-click-right": "pavucontrol-qt",
+    "tooltip": false,
+  },
+
+  "memory": {
+    "states": {
+      "c": 90,
+      "h": 60,
+      "m": 30,
+    },
+    "interval": 1,
+    "format-alt": "󰾆 {percentage}%",
+    "rotate": 0,
+    "format-m": "󰾅 {used:0.1f}GB",
+    "format-h": "󰓅 {used:0.1f}GB",
+    "format-c": " {used:0.1f}GB",
+    "format": "󰾆 {used:0.1f}GB",
+    "max-length": 10,
+    "tooltip": true,
+    "tooltip-format": "󰾆 {percentage}% | {used:0.1f}GB/{total:0.1f}GB",
+    "on-click-right": "kitty --class btop -e btop",
+  },
+
+  "network": {
+    "format-wifi": " {essid}",
+    "format-ethernet": "󰈀 {ifname}",
+    "format-disconnected": " N/A",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+    "on-click-right": "kitty --class impala -e impala",
+  },
+
+  "custom/arch": {
+    "format": " ",
+    "tooltip": false,
+    "interval": "once",
+  },
+
+  "tray": {
+    "spacing": 6,
+    "icon-size": 16,
+  },
+
+  "custom/sep": {
+    "exec": "echo '|'",
+    "interval": "once",
+    "tooltip": false,
+  },
+}
