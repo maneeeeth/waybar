@@ -96,12 +96,7 @@ tooltip {
   color: @outline;
 }
 
-#custom-sep1,
-#custom-sep2,
-#custom-sep3,
-#custom-sep4,
-#custom-sep5,
-#custom-sep6 {
+#custom-sep {
   background: transparent;
   color: @outline_variant;
   padding: 0 2px;
